@@ -1,0 +1,33 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html,body,#root{height:100%;overflow:hidden;background:#080C16;color:#F1ECE0}
+body{font-family:Inter,system-ui,sans-serif}
+:focus-visible{outline:2px solid #D9B66B;outline-offset:3px}
+@layer components{
+.paper{background:radial-gradient(120% 90% at 50% 0%,#18213A,#0E1424);box-shadow:0 30px 80px #000c,inset 0 0 70px #0009}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sweep::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#D9B66B1f 50%,transparent 58%);animation:sweep 7s ease-in-out infinite}
+.foil{background:linear-gradient(100deg,#8C6E2E 20%,#D9B66B 45%,#fff 50%,#D9B66B 55%,#8C6E2E 80%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.2s}
+.foil:hover{background-position:-100% 0}
+.pool{position:fixed;inset:-10%;pointer-events:none;background:radial-gradient(45% 40% at 50% 45%,#D9B66B1f,transparent 70%),radial-gradient(40% 40% at 15% 85%,#5B9CFF16,transparent 70%);animation:drift 20s ease-in-out infinite}
+.perf{position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:0;bottom:14px;width:5px;background:radial-gradient(#080C16 1.6px,transparent 2px) 0 0/5px 9px}
+.perf::before{left:2px}.perf::after{right:2px}
+}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@keyframes drift{50%{transform:translate(4%,3%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#000 125%)}
+.binding{border-radius:6px;background:linear-gradient(145deg,#3a281b,#160e09);box-shadow:0 40px 90px #000,inset 0 0 0 1px #D9B66B66,inset 0 0 0 6px #160e09,inset 0 0 0 7px #D9B66B33}
+
+.dust{position:absolute;width:3px;height:3px;border-radius:9999px;background:#D9B66B;opacity:.2;animation:float 18s linear infinite}
+@keyframes float{50%{transform:translate(18px,-60px);opacity:.55}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.rise>*,.rise .grid>*,.rise li{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.rise>*:nth-child(2),.rise .grid>*:nth-child(2),.rise li:nth-child(2){animation-delay:0.08s}
+.rise>*:nth-child(3),.rise .grid>*:nth-child(3),.rise li:nth-child(3){animation-delay:0.16s}
+.rise>*:nth-child(4),.rise .grid>*:nth-child(4),.rise li:nth-child(4){animation-delay:0.24s}
+.rise>*:nth-child(5),.rise .grid>*:nth-child(5),.rise li:nth-child(5){animation-delay:0.32s}
+.rise>*:nth-child(6),.rise .grid>*:nth-child(6),.rise li:nth-child(6){animation-delay:0.40s}
+.rise>*:nth-child(7),.rise .grid>*:nth-child(7),.rise li:nth-child(7){animation-delay:0.48s}
+.rise>*:nth-child(8),.rise .grid>*:nth-child(8),.rise li:nth-child(8){animation-delay:0.56s}
